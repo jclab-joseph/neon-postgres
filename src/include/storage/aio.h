@@ -314,6 +314,10 @@ extern void pgaio_io_set_handle_data_64(PgAioHandle *ioh, uint64 *data, uint8 le
 extern void pgaio_io_set_handle_data_32(PgAioHandle *ioh, uint32 *data, uint8 len);
 extern uint64 *pgaio_io_get_handle_data(PgAioHandle *ioh, uint8 *len);
 
+/* NEON: for smgrs that perform their IO themselves; see aio.c */
+extern void pgaio_io_stage_external(PgAioHandle *ioh, PgAioOp op);
+extern void pgaio_io_complete_external(PgAioHandle *ioh, int result);
+
 
 
 /* --------------------------------------------------------------------------------

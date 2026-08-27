@@ -150,7 +150,7 @@ smgrregister(const f_smgr *smgr)
 			continue;
 
 		/* exactly the same struct, return the previously-returned ID */
-		if (memcmp(smgr, &smgrsw[i], sizeof(f_smgr)))
+		if (memcmp(smgr, &smgrsw[i], sizeof(f_smgr)) == 0)
 			return i;
 
 		/* different contents on same name, error out*/
@@ -325,7 +325,7 @@ smgropen(RelFileLocator rlocator, ProcNumber backend, char relpersistence)
 
 			if (id != reln->smgr_which)
 			{
-				for (int i = 0; i < MAX_FORKNUM; i++)
+				for (int i = 0; i <= MAX_FORKNUM; i++)
 					smgrsw[reln->smgr_which].smgr_close(reln, i);
 
 				/*
